@@ -6,6 +6,7 @@ import { ContainerWrapper } from '../../Common/ContainerWrapper'
 import HeadingWrapper from '../../Common/HeadingWrapper'
 import { useQuery } from '@tanstack/react-query'
 import { getHero } from '../../apis/apis'
+const API_URL = process.env.REACT_APP_API_URL;
 function HomeBanner() {
     const {data : hero,error,loading } = useQuery({
         queryKey:["Hero"],
@@ -19,7 +20,7 @@ function HomeBanner() {
 
     height: "100vh",
 
-    backgroundImage: `url(http://localhost:5000/uploads/destCards/${hero?.bannerImage})`,
+    backgroundImage: `url(${API_URL}/uploads/destCards/${hero?.bannerImage})`,
     backgroundSize:"cover",
 
     backgroundPosition:"center",

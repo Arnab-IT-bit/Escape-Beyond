@@ -5,6 +5,7 @@ import hotel2 from '../../assets/hotel2.jpg'
 import hotel3 from '../../assets/hotel3.jpg'
 import hotel4 from '../../assets/hotel4.jpg'
 import hotel5 from '../../assets/hotel5.jpg'
+const API_URL = process.env.REACT_APP_API_URL;
 const HotelGallery = ({hotel}) => {
   
   const [currentImage, setCurrentImage] = useState(0);
@@ -21,13 +22,13 @@ const HotelGallery = ({hotel}) => {
   return (
     <HotelGalleryWrapper>
       <Box className = 'main-image-container'>
-        <img src={`http://localhost:5000${hotel?.images?.[currentImage]}`} alt=""  className="main-image"/>
+        <img src={`${API_URL}${hotel?.images?.[currentImage]}`} alt=""  className="main-image"/>
         <Button variant="contained" className="view-btn"> View Button </Button>
       </Box>
       <Box className = 'thumbnail-container'>
         {
           hotel?.images?.map((hotel, index) => (
-            <img key={index}src={`http://localhost:5000${hotel}`} alt="" srcset="" className={`thumbnail ${
+            <img key={index}src={`${API_URL}${hotel}`} alt="" srcset="" className={`thumbnail ${
               currentImage === index ? "active" : ""
             }`}
             onClick={() => handleThumbnailClick(index)}/>

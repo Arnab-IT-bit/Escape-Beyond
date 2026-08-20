@@ -15,6 +15,7 @@ import RestaurantIcon from "@mui/icons-material/Restaurant";
 import LocalParkingIcon from "@mui/icons-material/LocalParking";
 import { useNavigate } from 'react-router-dom';
 
+const API_URL = process.env.REACT_APP_API_URL;
 export default function HotelCard({hotel}) {
   const navigate = useNavigate();
   return (
@@ -23,7 +24,7 @@ export default function HotelCard({hotel}) {
             <div className="offer-card-image-wrapper">
                 <CardMedia
                 component="img"
-                image={`http://localhost:5000${hotel.images?.[0]}`}
+                image={`${API_URL}${hotel.images?.[0]}`}
                 alt={hotel.name}
                 className="offer-card-image"
                 />

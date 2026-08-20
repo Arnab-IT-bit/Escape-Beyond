@@ -7,6 +7,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { useSnackbar } from '../Components/Alerts/SnackbarContext';
 
+
+const API_URL = process.env.REACT_APP_API_URL;
 export default function ResetPassword() {
 
     const {showSnackbar} = useSnackbar()
@@ -42,7 +44,7 @@ export default function ResetPassword() {
     }
         try {
             const email = localStorage.getItem("resetEmail");
-            const response = await axios.post("http://localhost:5000/api/v1/auth/reset-password",{
+            const response = await axios.post(`${API_URL}/api/v1/auth/reset-password`,{
                 email,
                 password: formdata.password,
                 confirmPassword: formdata.confirmPassword

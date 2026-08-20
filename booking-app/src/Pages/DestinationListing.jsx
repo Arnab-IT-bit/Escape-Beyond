@@ -21,9 +21,9 @@ import ResortCard from '../Components/ResortCard/ResortCard'
 import BlueButton from '../Components/BlueButton/BlueButton'
 import lady from '../assets/lady.png'
 import { getCards } from '../apis/apis'
- import { useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 
-
+const API_URL = process.env.REACT_APP_API_URL;
 function DestinationListing() {
 
   const [open, setOpen] = useState(false);
@@ -141,7 +141,7 @@ const { data : destinations, isLoading, error } = useQuery({
                 destinations?.map((item, index) => (
                   <Grid size={{ xs: 12, sm: 6, md: 3 }} key={index} >
 
-                    <CardDest image={`http://localhost:5000/uploads/destCards/${item.image}`} heading={item.heading} desc={item.desc} onLearnMore={()=>handleOpen(item)}/>
+                    <CardDest image={`${API_URL}/uploads/destCards/${item.image}`} heading={item.heading} desc={item.desc} onLearnMore={()=>handleOpen(item)}/>
 
                   </Grid> 
                 ))
@@ -199,7 +199,7 @@ const { data : destinations, isLoading, error } = useQuery({
                 {
                   selectedDestination && (
                     <>
-                      <img src={`http://localhost:5000/uploads/destCards/${selectedDestination.image}`} alt="" style={{width:"100%", height:"350px",objectFit:"cover"}} />
+                      <img src={`${API_URL}/uploads/destCards/${selectedDestination.image}`} alt="" style={{width:"100%", height:"350px",objectFit:"cover"}} />
                       <div style={{padding:"30px"}}>
 
                         <Typography variant='h4' gutterBottom sx={{

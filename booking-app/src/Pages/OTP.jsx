@@ -12,7 +12,7 @@ import OtpInput from '../Components/OtpInput/OtpInput';
 import axios from 'axios';
 import { useSnackbar } from '../Components/Alerts/SnackbarContext';
 
-
+const API_URL = process.env.REACT_APP_API_URL;
 function OTP() {
   const {showSnackbar} = useSnackbar()
   const navigate = useNavigate()
@@ -23,7 +23,7 @@ function OTP() {
     try {
 
 
-      const response = await axios.post("http://localhost:5000/api/v1/auth/varify-otp",{email, otp})
+      const response = await axios.post(`${API_URL}/api/v1/auth/varify-otp`,{email, otp})
       showSnackbar(response.data.message);
       localStorage.setItem("Otp Varified", "true")
       navigate('/reset-password')

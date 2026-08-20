@@ -23,7 +23,7 @@ import lady from '../assets/lady.png'
 import { useQueries, useQuery } from '@tanstack/react-query'
 import { getBlogs, getCards, getIntro } from '../apis/apis'
 
-
+const API_URL = process.env.REACT_APP_API_URL;
 export default function Home() {
 
   // const destinations = [
@@ -143,7 +143,7 @@ export default function Home() {
               destinations?.slice(0,4).map((item, index) => (
                 <Grid size={{md:3}} key={index} >
 
-                  <CardDest image={`http://localhost:5000/uploads/destCards/${item.image}`} heading={item.heading} desc={item.desc} />
+                  <CardDest image={`${API_URL}/uploads/destCards/${item.image}`} heading={item.heading} desc={item.desc} />
 
                 </Grid> 
               ))
@@ -233,7 +233,7 @@ export default function Home() {
             {
               blog_cards?.slice(0,3).map((item, index) => (
                 <Grid size={{md:4}} key={index} >
-                  <BlogCard img={`http://localhost:5000/uploads/destCards/${item.blogImage}`} date={formatDate(item.createdAt)} heading={item.title} desc={item.description} />
+                  <BlogCard img={`${API_URL}/uploads/destCards/${item.blogImage}`} date={formatDate(item.createdAt)} heading={item.title} desc={item.description} />
                 </Grid>
               ))
             }

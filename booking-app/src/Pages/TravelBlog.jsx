@@ -11,6 +11,9 @@ import blogCardImg3 from '../assets/blogCardImg3.png'
 import BlogCard from '../Components/BlogCard/BlogCard'
 import { useQuery } from '@tanstack/react-query'
 import { getBlogs } from '../apis/apis'
+
+
+const API_URL = process.env.REACT_APP_API_URL;
 function TravelBlog() {
   
   const { data: blog_cards} = useQuery({
@@ -39,7 +42,7 @@ function TravelBlog() {
                 {
               blog_cards?.map((item, index) => (
                 <Grid size={{md:6}} key={index} >
-                  <BlogCard img={`http://localhost:5000/uploads/destCards/${item.blogImage}`} date={formatDate(item.createdAt)} heading={item.title} desc={item.description} />
+                  <BlogCard img={`${API_URL}/uploads/destCards/${item.blogImage}`} date={formatDate(item.createdAt)} heading={item.title} desc={item.description} />
                 </Grid>
               ))
             }

@@ -12,6 +12,8 @@ import { useNavigate } from "react-router-dom";
 import CancelBookingDialog from "../Components/Booking/CancelBookingDialog";
 import { useSnackbar } from "../Components/Alerts/SnackbarContext";
 
+
+const API_URL = process.env.REACT_APP_API_URL;
 const MyBookings = () => {
     const {showSnackbar} = useSnackbar()
     const [bookings, setBookings] = useState([]);
@@ -89,7 +91,7 @@ const MyBookings = () => {
                 <BookingCard key={booking._id}>
 
                 <HotelImage
-                    src={`http://localhost:5000${booking.hotel.images[0]}`}
+                    src={`${API_URL}${booking.hotel.images[0]}`}
                     alt={booking.hotel.name}
                 />
 

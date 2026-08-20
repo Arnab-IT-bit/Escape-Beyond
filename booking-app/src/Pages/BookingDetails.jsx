@@ -20,7 +20,7 @@ import { handleDownloadInvoice } from '../Common/invoive';
 import ReviewForm from '../Components/hotel/ReviewForm';
 import { useSnackbar } from '../Components/Alerts/SnackbarContext';
 
-
+const API_URL = process.env.REACT_APP_API_URL;
 export default function BookingDetails() {
     const {showSnackbar} = useSnackbar()
     const navigate = useNavigate()
@@ -81,7 +81,7 @@ export default function BookingDetails() {
         <ContainerWrapper>
         {/* Hotel Image */}
         <HotelImage
-            src={`http://localhost:5000${booking.hotel.images[0]}`}
+            src={`${API_URL}${booking.hotel.images[0]}`}
             alt={booking.hotel.name}
         />
 

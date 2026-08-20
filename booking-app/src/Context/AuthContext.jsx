@@ -3,6 +3,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 
 const AuthContext = createContext();
 
+const API_URL = process.env.REACT_APP_API_URL;
 export const AuthProvider = ({children}) => {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -17,7 +18,7 @@ export const AuthProvider = ({children}) => {
         }
         try {
             const res = await axios.get(
-                "http://localhost:5000/api/v1/users/me",
+                `${API_URL}/api/v1/users/me`,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`,

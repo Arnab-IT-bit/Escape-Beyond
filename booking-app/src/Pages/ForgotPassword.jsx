@@ -5,7 +5,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import { useSnackbar } from '../Components/Alerts/SnackbarContext'
 
-
+const API_URL = process.env.REACT_APP_API_URL;
 function ForgotPassword() {
   const {showSnackbar} = useSnackbar()
 
@@ -18,7 +18,7 @@ function ForgotPassword() {
   const handleSubmit = async (e) => {
     e.preventDefault()
     try {
-      const response = await axios.post("http://localhost:5000/api/v1/auth/forgot-password", {email});
+      const response = await axios.post(`${API_URL}/api/v1/auth/forgot-password`, {email});
       // store the email that would be given by the user in the forgot password page
       localStorage.setItem("resetEmail", email)
       console.log(response)

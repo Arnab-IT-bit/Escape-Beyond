@@ -24,6 +24,7 @@ import axios from "axios";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useSnackbar } from "../Components/Alerts/SnackbarContext";
 
+const API_URL = process.env.REACT_APP_API_URL;
 export default function SignUp() {
 
   const {showSnackbar} = useSnackbar()
@@ -61,7 +62,7 @@ const handleSubmit = async (e) => {
 
   try {
     const response = await axios.post(
-      "http://localhost:5000/api/v1/auth/sign-up",
+      "${API_URL}/api/v1/auth/sign-up",
       formData
     );
       localStorage.setItem("token", response.data.token);
